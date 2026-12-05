@@ -1,92 +1,154 @@
 @import "tailwindcss";
 
 :root {
-  --bg-base: #F7F5F0;        /* Premium warm off-white / alabaster */
-  --bg-surface: #EFEAE1;     /* Subtle warm ivory surface */
-  --bg-card: #FFFFFF;        /* Crisp elevated white cards */
-  --bg-elevated: #EDE7DC;
-  --bg-hover: #F2ECE2;
-  --text-primary: #151413;   /* Deep warm charcoal */
-  --text-secondary: #58524A; /* Refined slate brown */
-  --text-muted: #888075;     /* Soft muted text */
-  --border-subtle: #E2DBD0;  /* Delicate warm border */
-  --border-hover: #CFC6B8;
-  --accent-copper: #B8673B;
-  --accent-hover: #9E5329;
-  --nav-bg: rgba(247, 245, 240, 0.92);
-  --modal-bg: #FFFFFF;
-  --modal-overlay: rgba(20, 19, 18, 0.55);
-  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --paper: #F2F0EA;
+  --paper2: #E8E5DC;
+  --ink: #111111;
+  --muted: #55524B;
+  --line: #CFCABD;
+  --cobalt: #2745FF;
+  --nav-bg: rgba(242, 240, 234, 0.94);
+  --modal-overlay: rgba(17, 17, 17, 0.65);
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
   color-scheme: light;
 }
 
 html.dark {
-  --bg-base: #0D0D0D;
-  --bg-surface: #141414;
-  --bg-card: #181818;
-  --bg-elevated: #1F1F1F;
-  --bg-hover: #1E1C1A;
-  --text-primary: #F4F1EA;
-  --text-secondary: #A7A29A;
-  --text-muted: #77736D;
-  --border-subtle: #292929;
-  --border-hover: #403B37;
-  --accent-copper: #C47B52;
-  --accent-hover: #D28A5C;
-  --nav-bg: rgba(13, 13, 13, 0.92);
-  --modal-bg: #141414;
+  --paper: #111111;
+  --paper2: #181818;
+  --ink: #F2F0EA;
+  --muted: #A8A398;
+  --line: #2E2E2E;
+  --cobalt: #6B80FF;
+  --nav-bg: rgba(17, 17, 17, 0.94);
   --modal-overlay: rgba(0, 0, 0, 0.85);
-  --card-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.5);
+
   color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-base);
-  color: var(--text-primary);
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans);
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--bg-base);
-  color: var(--text-primary);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
 }
 
-/* Custom scrollbar matching theme */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Editorial link underline growing from left */
+.editorial-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  transition: background-size 220ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+}
+
+.editorial-link:hover,
+.editorial-link:focus-visible {
+  background-size: 100% 1.5px;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Pulsing availability dot */
+@keyframes availability-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.45;
+  }
+}
+
+.availability-dot-pulse {
+  animation: availability-pulse 2.2s ease-in-out infinite;
+}
+
+/* Visible :focus-visible outlines */
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-base);
+  background: var(--paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-subtle);
+  background: var(--line);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-copper);
+  background: var(--cobalt);
 }
 
-/* Focus styles for accessibility */
-:focus-visible {
-  outline: 2px solid var(--accent-copper);
-  outline-offset: 3px;
-}
-
-/* Accessibility: respect reduced motion */
+/* Respect prefers-reduced-motion everywhere */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: translateX(0) !important;
+  }
+
+  .availability-dot-pulse {
+    animation: none !important;
   }
 }

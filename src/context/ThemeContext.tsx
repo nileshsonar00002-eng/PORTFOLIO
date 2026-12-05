@@ -1,19 +1,7 @@
-import React, { createContext, useContext, useState, useEffect } from 'react'
-
-type Theme = 'light' | 'dark'
-
-interface ThemeContextType {
-  theme: Theme
-  toggleTheme: () => void
-}
-
-const ThemeContext = createContext<ThemeContextType>({
-  theme: 'light',
-  toggleTheme: () => {},
-})
+import React, { useState, useEffect } from 'react'
+import { ThemeContext, type Theme } from './themeContextValue'
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // By default, light theme
   const [theme, setTheme] = useState<Theme>(() => {
     try {
       const saved = localStorage.getItem('portfolio-theme') as Theme | null
@@ -49,5 +37,3 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     </ThemeContext.Provider>
   )
 }
-
-export const useTheme = () => useContext(ThemeContext)
