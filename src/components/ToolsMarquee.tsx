@@ -5,7 +5,7 @@ export const ToolsMarquee: React.FC = () => {
   return (
     <div
       aria-label="Core stack marquee"
-      className="marquee-wrapper overflow-hidden border-b-[1.5px] border-[var(--ink)] bg-[var(--paper)] py-4 transition-colors duration-200"
+      className="marquee-wrapper overflow-hidden border-t-[1.5px] border-[var(--ink)] bg-[var(--paper)] py-4 transition-colors duration-200"
     >
       <div className="marquee-track">
         {/* Primary list */}
