@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { ArrowRight, MessageSquare } from 'lucide-react'
 import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { personalInfo, selectedWorkIndex } from '../data/portfolioData'
+import { HeroDotField } from './HeroDotField'
 import { ToolsMarquee } from './ToolsMarquee'
 
 const heroLines = [
@@ -63,9 +64,11 @@ export const Hero: React.FC = () => {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="pt-6 pb-14 sm:pt-8 sm:pb-16 lg:pt-8 lg:pb-24 bg-[var(--paper)] transition-colors duration-200"
+      className="relative overflow-hidden pt-6 pb-14 sm:pt-8 sm:pb-16 lg:pt-8 lg:pb-24 bg-[var(--paper)] transition-colors duration-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <HeroDotField />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Unique Live Editorial Status & Signal Bar directly below Navbar */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-10 sm:mb-12 border-b border-[var(--line)]">
           <div className="flex items-center gap-3 min-w-0">
