@@ -15,7 +15,7 @@ export const Counter: React.FC<CounterProps> = ({
   className = '',
 }) => {
   const ref = useRef<HTMLSpanElement>(null)
-  const isInView = useInView(ref, { once: true, margin: '-40px' })
+  const isInView = useInView(ref, { once: true, amount: 'some' })
   const shouldReduceMotion = useReducedMotion()
   const [displayValue, setDisplayValue] = useState<number>(shouldReduceMotion ? to : 0)
 
