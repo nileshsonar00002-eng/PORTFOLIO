@@ -1,6 +1,6 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { ArrowRight, MessageSquare } from 'lucide-react'
-import { m, useReducedMotion } from 'motion/react'
+import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { personalInfo, selectedWorkIndex } from '../data/portfolioData'
 import { ToolsMarquee } from './ToolsMarquee'
 
@@ -10,8 +10,51 @@ const heroLines = [
   { text: 'with AI & Technology.', accent: true },
 ]
 
+const liveFocusItems = [
+  'Live-data dashboards',
+  'AI-assisted web apps',
+  'Firebase & Vercel cloud',
+  'Automated CI pipelines',
+]
+
+function getIndiaTimeLabel(): string {
+  try {
+    return new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    }).format(new Date())
+  } catch {
+    return 'IST'
+  }
+}
+
 export const Hero: React.FC = () => {
   const shouldReduceMotion = useReducedMotion()
+  const [focusIndex, setFocusIndex] = useState(0)
+  const [istTime, setIstTime] = useState(getIndiaTimeLabel)
+
+  useEffect(() => {
+    const timeTimer = window.setInterval(() => {
+      setIstTime(getIndiaTimeLabel())
+    }, 1000)
+
+    const focusTimer = shouldReduceMotion
+      ? undefined
+      : window.setInterval(() => {
+          setFocusIndex((prev) => (prev + 1) % liveFocusItems.length)
+        }, 2800)
+
+    return () => {
+      window.clearInterval(timeTimer)
+      if (focusTimer !== undefined) {
+        window.clearInterval(focusTimer)
+      }
+    }
+  }, [shouldReduceMotion])
+
   const whatsappHref = personalInfo.whatsappNumber
     ? `https://wa.me/${personalInfo.whatsappNumber}`
     : '#contact'
@@ -20,9 +63,70 @@ export const Hero: React.FC = () => {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="pt-10 pb-14 sm:py-16 lg:py-28 bg-[var(--paper)] transition-colors duration-200"
+      className="pt-6 pb-14 sm:pt-8 sm:pb-16 lg:pt-8 lg:pb-24 bg-[var(--paper)] transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Unique Live Editorial Status & Signal Bar directly below Navbar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-10 sm:mb-12 border-b border-[var(--line)]">
+          <div className="flex items-center gap-3 min-w-0">
+            {/* Animated Signal Waveform */}
+            <div className="flex items-end gap-[3px] h-3.5" aria-hidden="true">
+              {[0.55, 1, 0.7, 0.9, 0.45].map((heightRatio, idx) => (
+                <m.span
+                  key={idx}
+                  className="w-[2px] h-full bg-[var(--cobalt)] origin-bottom"
+                  animate={
+                    shouldReduceMotion
+                      ? { scaleY: heightRatio }
+                      : { scaleY: [heightRatio, 0.25, 1, heightRatio] }
+                  }
+                  transition={
+                    shouldReduceMotion
+                      ? undefined
+                      : {
+                          duration: 1.4,
+                          repeat: Infinity,
+                          delay: idx * 0.14,
+                          ease: 'easeInOut',
+                        }
+                  }
+                />
+              ))}
+            </div>
+
+            <span className="font-mono-label text-[var(--muted)]">Focus:</span>
+
+            <div className="relative h-5 overflow-hidden flex items-center min-w-[180px]">
+              {shouldReduceMotion ? (
+                <span className="font-mono-label text-[var(--ink)] font-bold">
+                  {liveFocusItems[0]}
+                </span>
+              ) : (
+                <AnimatePresence mode="wait">
+                  <m.span
+                    key={liveFocusItems[focusIndex]}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="font-mono-label text-[var(--cobalt)] font-bold whitespace-nowrap"
+                  >
+                    {liveFocusItems[focusIndex]}
+                  </m.span>
+                </AnimatePresence>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 font-mono-label text-[var(--muted)]">
+            <span>India · {istTime} IST</span>
+            <span className="hidden sm:inline text-[var(--line)]" aria-hidden="true">
+              |
+            </span>
+            <span className="hidden sm:inline text-[var(--ink)]">04 Shipped Products</span>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-12 lg:gap-16 items-start">
           {/* Left Column */}
           <div>
