@@ -26,9 +26,9 @@ export function App() {
         <Navbar onOpenContact={() => setContactModalOpen(true)} />
 
         <main id="main-content" className="flex-1">
+          <ToolsMarquee />
           <Hero />
           <StatsSection />
-          <ToolsMarquee />
           <ProjectsSection />
           <AboutSection />
           <ServicesSection />
