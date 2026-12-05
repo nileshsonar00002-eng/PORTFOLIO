@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { LazyMotion, domAnimation } from 'motion/react'
 import { AboutSection } from './components/AboutSection'
 import { ContactModal } from './components/ContactModal'
 import { ContactSection } from './components/ContactSection'
@@ -18,30 +19,32 @@ export function App() {
   const [contactModalOpen, setContactModalOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)] flex flex-col">
-      <ScrollProgressBar />
-      <SkipLink />
-      <Navbar onOpenContact={() => setContactModalOpen(true)} />
+    <LazyMotion features={domAnimation}>
+      <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)] flex flex-col">
+        <ScrollProgressBar />
+        <SkipLink />
+        <Navbar onOpenContact={() => setContactModalOpen(true)} />
 
-      <main id="main-content" className="flex-1">
-        <Hero />
-        <StatsSection />
-        <ToolsMarquee />
-        <ProjectsSection />
-        <AboutSection />
-        <ServicesSection />
-        <ToolsSection />
-        <VibeCodingSection />
-        <ContactSection onOpenContact={() => setContactModalOpen(true)} />
-      </main>
+        <main id="main-content" className="flex-1">
+          <Hero />
+          <StatsSection />
+          <ToolsMarquee />
+          <ProjectsSection />
+          <AboutSection />
+          <ServicesSection />
+          <ToolsSection />
+          <VibeCodingSection />
+          <ContactSection onOpenContact={() => setContactModalOpen(true)} />
+        </main>
 
-      <Footer />
+        <Footer />
 
-      <ContactModal
-        isOpen={contactModalOpen}
-        onClose={() => setContactModalOpen(false)}
-      />
-    </div>
+        <ContactModal
+          isOpen={contactModalOpen}
+          onClose={() => setContactModalOpen(false)}
+        />
+      </div>
+    </LazyMotion>
   )
 }
 

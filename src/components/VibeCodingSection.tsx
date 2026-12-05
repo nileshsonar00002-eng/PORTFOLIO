@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { motion, useReducedMotion, useScroll } from 'motion/react'
+import { m, useReducedMotion, useScroll } from 'motion/react'
 import { vibeIndexItems, vibeSteps } from '../data/portfolioData'
 import { Reveal } from './motion/Reveal'
 
@@ -102,7 +102,7 @@ export const VibeCodingSection: React.FC = () => {
           {shouldReduceMotion ? (
             <div className="w-full h-full bg-[var(--cobalt)]" />
           ) : (
-            <motion.div
+            <m.div
               className="w-full h-full bg-[var(--cobalt)] origin-left"
               style={{ scaleX: scrollYProgress }}
             />

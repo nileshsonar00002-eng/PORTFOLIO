@@ -1,6 +1,6 @@
 import React from 'react'
 import { ArrowRight, MessageSquare } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
+import { m, useReducedMotion } from 'motion/react'
 import { personalInfo, selectedWorkIndex } from '../data/portfolioData'
 
 const heroLines = [
@@ -26,7 +26,7 @@ export const Hero: React.FC = () => {
           {/* Left Column */}
           <div>
             {/* Availability Pill */}
-            <motion.div
+            <m.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -39,7 +39,7 @@ export const Hero: React.FC = () => {
               <span className="font-mono-label text-[var(--muted)]">
                 {personalInfo.availability}
               </span>
-            </motion.div>
+            </m.div>
 
             {/* 3-line Editorial H1 */}
             <h1
@@ -48,7 +48,7 @@ export const Hero: React.FC = () => {
             >
               {heroLines.map((line, index) => (
                 <span key={line.text} className="block overflow-hidden">
-                  <motion.span
+                  <m.span
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 36 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
@@ -59,13 +59,13 @@ export const Hero: React.FC = () => {
                     className={`block ${line.accent ? 'text-[var(--cobalt)]' : ''}`}
                   >
                     {line.text}
-                  </motion.span>
+                  </m.span>
                 </span>
               ))}
             </h1>
 
             {/* Subtext */}
-            <motion.p
+            <m.p
               initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
@@ -78,10 +78,10 @@ export const Hero: React.FC = () => {
               Live-data dashboards, web apps and cloud deployments for businesses and communities.
               Built with React, Firebase and Vercel, with AI to move faster and a human check on
               every release.
-            </motion.p>
+            </m.p>
 
             {/* Primary & Secondary CTAs */}
-            <motion.div
+            <m.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
@@ -108,11 +108,11 @@ export const Hero: React.FC = () => {
                 <MessageSquare className="w-4 h-4" aria-hidden="true" />
                 <span>Chat on WhatsApp</span>
               </a>
-            </motion.div>
+            </m.div>
           </div>
 
           {/* Right Column: Selected Work Typographic Index */}
-          <motion.aside
+          <m.aside
             aria-label="Selected work index"
             initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -158,7 +158,7 @@ export const Hero: React.FC = () => {
                 </li>
               ))}
             </ul>
-          </motion.aside>
+          </m.aside>
         </div>
       </div>
     </section>
