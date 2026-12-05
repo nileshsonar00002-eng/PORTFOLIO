@@ -5,9 +5,9 @@ import { personalInfo, selectedWorkIndex } from '../data/portfolioData'
 import { ToolsMarquee } from './ToolsMarquee'
 
 const heroLines = [
-  { text: 'Building Real-World', accent: false },
-  { text: 'Products with', accent: false },
-  { text: 'AI & Technology.', accent: true },
+  { text: 'Turning Ideas Into', accent: false },
+  { text: 'Real-World Digital Products', accent: false },
+  { text: 'with AI & Technology.', accent: true },
 ]
 
 export const Hero: React.FC = () => {
@@ -76,8 +76,8 @@ export const Hero: React.FC = () => {
               }}
               className="text-base sm:text-lg text-[var(--muted)] max-w-2xl leading-relaxed mb-9"
             >
-              I turn ideas into practical web applications, AI-powered products and reliable digital
-              experiences.
+              I build practical web applications and AI-powered experiences, combining modern
+              technologies, thoughtful design and reliable deployment.
             </m.p>
 
             {/* Primary & Secondary CTAs */}

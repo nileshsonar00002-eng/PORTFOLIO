@@ -19,7 +19,7 @@ export const personalInfo: PersonalInfo = {
   initials: 'NB',
   availability: 'Available for new projects',
   aboutBio:
-    "I'm Nilesh Bagul, an aspiring DevOps Engineer and AI-assisted developer focused on building practical digital products. I enjoy turning ideas into functional web experiences, experimenting with modern AI tools, and continuously learning cloud and DevOps technologies.",
+    "I'm an aspiring DevOps Engineer and AI-assisted developer who enjoys building real-world applications. I focus on modern web technologies, cloud deployment, automation and continuously improving how software is built and delivered.",
   aboutExtendedBio: [
     'My journey is fueled by curiosity about how software delivers tangible value to people and communities.',
     'Rather than focusing on theoretical concepts alone, I build hands-on applications—from civic reporting tools to environmental advocacy platforms. I actively leverage modern AI workflows to accelerate design-to-deployment while diving deep into Linux, system infrastructure, and automation pipelines.',
