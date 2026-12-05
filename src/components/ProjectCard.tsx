@@ -1,7 +1,7 @@
 import React from 'react'
-import type { Project } from '../types/portfolio'
 import { ArrowRight, ExternalLink } from 'lucide-react'
-import { TechIcon } from './TechIcon'
+import type { Project } from '../types/portfolio'
+import { SocialIcon } from './SocialIcons'
 
 interface ProjectCardProps {
   project: Project
@@ -11,94 +11,98 @@ interface ProjectCardProps {
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
   return (
     <article
-      className="group relative flex flex-col bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[var(--border-hover)] rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 shadow-xs hover:shadow-lg"
+      id={`project-${project.id}`}
+      className="group flex flex-col bg-[var(--paper)] border-[1.5px] border-[var(--ink)] rounded-[6px] overflow-hidden transition-colors duration-200"
     >
-      {/* Top Media Area with Subtle Overlay and Zoom */}
-      <div className="relative w-full aspect-[16/10] overflow-hidden bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
+      {/* Top Screenshot Area (WebP, explicit width/height, lazy-loaded) */}
+      <div className="relative w-full aspect-[16/10] overflow-hidden bg-[var(--paper2)] border-b-[1.5px] border-[var(--ink)]">
         <img
           src={project.image}
           alt={project.imageAlt}
+          width={project.imageWidth}
+          height={project.imageHeight}
           loading="lazy"
-          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          decoding="async"
+          className="w-full h-full object-cover object-top"
         />
-
-        {/* Subtle Overlay */}
-        <div
-          className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors pointer-events-none"
-          aria-hidden="true"
-        />
-
-        {/* Category Pill on Image */}
-        <div className="absolute top-4 left-4">
-          <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-md bg-[var(--bg-card)]/95 backdrop-blur-sm border border-[var(--border-subtle)] text-[11px] font-mono tracking-wider text-[var(--text-secondary)] uppercase font-semibold shadow-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-copper)]" aria-hidden="true" />
-            <span>{project.category}</span>
-          </span>
-        </div>
       </div>
 
-      {/* Card Content */}
-      <div className="flex flex-col flex-1 p-6 sm:p-7 justify-between">
+      {/* Card Body */}
+      <div className="flex flex-col flex-1 p-6 justify-between">
         <div>
-          {/* Project Title & Official Logo */}
-          <div className="flex items-center space-x-3 mb-3">
+          <div className="font-mono-label text-[var(--muted)] mb-3">
+            {project.category}
+          </div>
+
+          <div className="flex items-center gap-3 mb-3">
             {project.logo && (
               <img
                 src={project.logo}
                 alt={project.logoAlt || `${project.title} logo`}
+                width={36}
+                height={36}
                 loading="lazy"
-                className="w-9 h-9 rounded-lg object-contain bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1 shadow-xs flex-shrink-0"
+                decoding="async"
+                className="w-9 h-9 rounded-[4px] object-contain border border-[var(--line)] bg-[var(--paper2)] p-0.5 flex-shrink-0"
               />
             )}
-            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-copper)] transition-colors">
+            <h3 className="font-display text-2xl font-bold tracking-tight text-[var(--ink)]">
               {project.title}
             </h3>
           </div>
 
-          {/* Description */}
-          <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-5">
+          <p className="text-sm text-[var(--muted)] leading-relaxed mb-5">
             {project.description}
           </p>
 
-          {/* Technology Tags with Icons */}
-          <div className="flex flex-wrap gap-2 mb-6">
+          <div className="flex flex-wrap gap-1.5 mb-6">
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono tracking-wide text-[var(--text-secondary)] bg-[var(--bg-surface)] border border-[var(--border-subtle)]"
+                className="font-mono-label px-2.5 py-1 rounded-[4px] border border-[var(--line)] bg-[var(--paper2)] text-[var(--ink)]"
               >
-                <TechIcon name={tech} className="w-3.5 h-3.5 flex-shrink-0" />
-                <span>{tech}</span>
+                {tech}
               </span>
             ))}
           </div>
         </div>
 
-        {/* Actions Bar */}
-        <div className="pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-4">
-          {/* Primary View Project Action */}
+        {/* Actions */}
+        <div className="pt-4 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => onSelect(project)}
-            className="inline-flex items-center space-x-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] hover:text-[var(--accent-copper)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-copper)] rounded py-1"
+            className="editorial-link inline-flex items-center gap-1.5 min-h-[44px] py-2 text-sm font-medium text-[var(--ink)] hover:text-[var(--cobalt)]"
           >
-            <span>View Project</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[var(--accent-copper)] group-hover:translate-x-1.5 transition-transform duration-300" />
+            <span>Details</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
 
-          {/* External Live Site Link */}
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open live site for ${project.title} (opens in new tab)`}
-              className="inline-flex items-center space-x-1 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors py-1 focus-visible:ring-2 focus-visible:ring-[var(--accent-copper)] rounded"
-            >
-              <span>Live Site</span>
-              <ExternalLink className="w-3.5 h-3.5 ml-0.5" />
-            </a>
-          )}
+          <div className="flex items-center gap-4">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} GitHub repository (opens in new tab)`}
+                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-[var(--muted)] hover:text-[var(--cobalt)] transition-colors"
+              >
+                <SocialIcon type="github" className="w-4 h-4" />
+              </a>
+            )}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open live site for ${project.title} (opens in new tab)`}
+                className="editorial-link inline-flex items-center gap-1 min-h-[44px] py-2 text-sm font-medium text-[var(--ink)] hover:text-[var(--cobalt)]"
+              >
+                <span>Live site</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </article>

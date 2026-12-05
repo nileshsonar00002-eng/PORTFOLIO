@@ -1,8 +1,7 @@
 import React, { useEffect } from 'react'
+import { CheckCircle2, ExternalLink, X } from 'lucide-react'
 import type { Project } from '../types/portfolio'
-import { X, ExternalLink, CheckCircle2, Layers } from 'lucide-react'
 import { SocialIcon } from './SocialIcons'
-import { TechIcon } from './TechIcon'
 
 interface ProjectModalProps {
   project: Project | null
@@ -35,69 +34,63 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-project-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-[var(--modal-overlay)] backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[var(--modal-overlay)]"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[var(--modal-bg)] border border-[var(--border-subtle)] rounded-xl shadow-2xl p-6 sm:p-8 text-[var(--text-primary)] transition-colors"
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[var(--paper)] border-[1.5px] border-[var(--ink)] rounded-[6px] p-6 sm:p-8 text-[var(--ink)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-md bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-copper)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-copper)]"
+          className="absolute top-5 right-5 inline-flex items-center justify-center w-11 h-11 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--cobalt)] hover:text-white hover:border-[var(--cobalt)] transition-colors"
           aria-label="Close project modal"
         >
           <X className="w-5 h-5" />
         </button>
 
-        {/* Category & Title with Official Logo */}
-        <div className="flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-[var(--accent-copper)] mb-2">
-          <span>{project.category}</span>
-        </div>
-        <div className="flex items-center space-x-3.5 mb-4">
+        <div className="font-mono-label text-[var(--cobalt)] mb-2">{project.category}</div>
+
+        <div className="flex items-center gap-3.5 mb-5 pr-12">
           {project.logo && (
             <img
               src={project.logo}
               alt={project.logoAlt || `${project.title} logo`}
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-contain bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1.5 shadow-xs flex-shrink-0"
+              width={44}
+              height={44}
+              className="w-11 h-11 rounded-[4px] object-contain border border-[var(--line)] bg-[var(--paper2)] p-1 flex-shrink-0"
             />
           )}
-          <h2 id="modal-project-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+          <h2 id="modal-project-title" className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
             {project.title}
           </h2>
         </div>
 
-        {/* Project Visual Media */}
-        <div className="relative w-full aspect-video rounded-lg overflow-hidden border border-[var(--border-subtle)] mb-6 bg-[var(--bg-surface)]">
+        <div className="w-full aspect-[16/10] rounded-[4px] overflow-hidden border-[1.5px] border-[var(--ink)] mb-6 bg-[var(--paper2)]">
           <img
             src={project.image}
             alt={project.imageAlt}
-            className="w-full h-full object-cover"
+            width={project.imageWidth}
+            height={project.imageHeight}
+            className="w-full h-full object-cover object-top"
           />
         </div>
 
-        {/* Detailed Narrative */}
-        <div className="space-y-4 mb-6">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-            Overview &amp; Purpose
-          </h3>
-          <p className="text-base text-[var(--text-primary)] leading-relaxed">
+        <div className="space-y-2 mb-6">
+          <h3 className="font-mono-label text-[var(--muted)]">Overview &amp; purpose</h3>
+          <p className="text-base text-[var(--ink)] leading-relaxed">
             {project.longDescription || project.description}
           </p>
         </div>
 
-        {/* Key Highlights */}
         {project.highlights && project.highlights.length > 0 && (
           <div className="mb-6">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-3">
-              Key Technical Features
-            </h3>
+            <h3 className="font-mono-label text-[var(--muted)] mb-3">Key technical features</h3>
             <ul className="space-y-2.5">
-              {project.highlights.map((highlight, i) => (
-                <li key={i} className="flex items-start space-x-2.5 text-sm text-[var(--text-secondary)]">
-                  <CheckCircle2 className="w-4 h-4 text-[var(--accent-copper)] mt-0.5 flex-shrink-0" />
+              {project.highlights.map((highlight) => (
+                <li key={highlight} className="flex items-start gap-2.5 text-sm text-[var(--muted)]">
+                  <CheckCircle2 className="w-4 h-4 text-[var(--cobalt)] mt-0.5 flex-shrink-0" aria-hidden="true" />
                   <span>{highlight}</span>
                 </li>
               ))}
@@ -105,36 +98,30 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           </div>
         )}
 
-        {/* Technologies Used */}
         <div className="mb-8">
-          <div className="flex items-center space-x-2 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-3">
-            <Layers className="w-3.5 h-3.5 text-[var(--accent-copper)]" />
-            <span>Technologies &amp; Tools</span>
-          </div>
+          <div className="font-mono-label text-[var(--muted)] mb-3">Technologies</div>
           <div className="flex flex-wrap gap-2">
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-mono bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)]"
+                className="font-mono-label px-3 py-1.5 rounded-[4px] border border-[var(--line)] bg-[var(--paper2)] text-[var(--ink)]"
               >
-                <TechIcon name={tech} className="w-3.5 h-3.5 flex-shrink-0" />
-                <span>{tech}</span>
+                {tech}
               </span>
             ))}
           </div>
         </div>
 
-        {/* Action Links */}
-        <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-[var(--border-subtle)]">
+        <div className="flex flex-wrap items-center gap-4 pt-5 border-t border-[var(--line)]">
           {project.liveUrl && (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md bg-[var(--accent-copper)] hover:bg-[var(--accent-hover)] text-[#FFFFFF] text-sm font-semibold tracking-wide transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-copper)] shadow-xs"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[4px] bg-[var(--ink)] text-[var(--paper)] hover:bg-[var(--cobalt)] hover:text-white text-sm font-medium transition-colors"
             >
-              <span>Visit Live Application</span>
-              <ExternalLink className="w-4 h-4" />
+              <span>Live site</span>
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
             </a>
           )}
 
@@ -143,10 +130,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-md bg-[var(--bg-surface)] hover:bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--border-hover)] text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-copper)]"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[4px] border-[1.5px] border-[var(--ink)] text-[var(--ink)] hover:bg-[var(--cobalt)] hover:text-white hover:border-[var(--cobalt)] text-sm font-medium transition-colors"
             >
-              <SocialIcon type="github" className="w-4 h-4 text-[var(--text-secondary)]" />
-              <span>Source Repository</span>
+              <SocialIcon type="github" className="w-4 h-4" />
+              <span>GitHub</span>
             </a>
           )}
         </div>

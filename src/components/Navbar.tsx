@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react'
-import { personalInfo, navLinks } from '../data/portfolioData'
-import { Menu, X, ArrowRight, Sun, Moon } from 'lucide-react'
-import { useTheme } from '../context/ThemeContext'
+import React, { useEffect, useState } from 'react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
+import { navLinks, personalInfo } from '../data/portfolioData'
+import { useTheme } from '../context/useTheme'
 
 interface NavbarProps {
   onOpenContact: () => void
@@ -9,24 +9,21 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   const { theme, toggleTheme } = useTheme()
-  const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState('home')
+  const [activeSection, setActiveSection] = useState<string>('work')
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
+      const sections = ['work', 'services', 'tools', 'contact']
+      const scrollPos = window.scrollY + 180
 
-      const sections = ['home', 'about', 'projects', 'skills', 'contact']
-      const scrollPos = window.scrollY + 200
-
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId)
+      for (const id of sections) {
+        const el = document.getElementById(id)
         if (el) {
           const top = el.offsetTop
           const height = el.offsetHeight
           if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(sectionId)
+            setActiveSection(id)
             break
           }
         }
@@ -38,11 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   }, [])
 
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
     }
@@ -67,185 +60,130 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   }
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--border-subtle)] shadow-sm py-3.5'
-          : 'bg-transparent border-b border-transparent py-5'
-      }`}
-    >
+    <header className="sticky top-0 z-40 bg-[var(--nav-bg)] backdrop-blur-sm border-b-[1.5px] border-[var(--ink)] transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          
-          {/* Logo / Monogram */}
+        <div className="flex items-center justify-between h-[72px]">
+          {/* Wordmark */}
           <a
             href="#home"
-            className="group flex items-center space-x-3 text-left focus-visible:ring-2 focus-visible:ring-[var(--accent-copper)] rounded-md p-1"
-            aria-label="Nilesh Bagul - Return to top"
+            onClick={(e) => {
+              e.preventDefault()
+              window.scrollTo({ top: 0, behavior: 'smooth' })
+            }}
+            className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink)] py-2"
           >
-            <span className="flex items-center justify-center w-9 h-9 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)] group-hover:border-[var(--accent-copper)]/60 transition-colors text-sm font-bold tracking-tight text-[var(--text-primary)]">
-              N<span className="text-[var(--accent-copper)]">B</span>
-            </span>
-            <div className="flex flex-col">
-              <span className="font-bold tracking-wider text-sm text-[var(--text-primary)] group-hover:text-[var(--accent-copper)] transition-colors">
-                {personalInfo.name.toUpperCase()}
-              </span>
-              <span className="text-[10px] tracking-widest text-[var(--text-muted)] uppercase font-mono">
-                PORTFOLIO
-              </span>
-            </div>
+            {personalInfo.name}
+            <span className="text-[var(--cobalt)]">.</span>
           </a>
 
-          {/* Desktop Right Navigation & CTA Container */}
-          <div className="hidden md:flex items-center space-x-4 lg:space-x-6">
-            <nav aria-label="Primary" className="flex items-center space-x-1 lg:space-x-1.5">
+          {/* Desktop Navigation & Actions */}
+          <div className="hidden md:flex items-center gap-6 lg:gap-8">
+            <nav aria-label="Primary" className="flex items-center gap-6">
               {navLinks.map((link) => {
                 const sectionId = link.href.replace('#', '')
                 const isActive = activeSection === sectionId
-
                 return (
                   <a
                     key={link.name}
                     href={link.href}
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={(e) => {
                       e.preventDefault()
                       handleNavClick(link.href)
                     }}
-                    className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'text-[var(--text-primary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-xs'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)]'
+                    className={`editorial-link py-2 text-sm font-medium transition-colors ${
+                      isActive ? 'text-[var(--cobalt)]' : 'text-[var(--ink)] hover:text-[var(--cobalt)]'
                     }`}
                   >
-                    <span className="flex items-center space-x-1.5">
-                      {isActive && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-copper)]" aria-hidden="true" />
-                      )}
-                      <span>{link.name}</span>
-                    </span>
+                    {link.name}
                   </a>
                 )
               })}
             </nav>
 
-            {/* Theme Toggle Button (Single Icon Only) */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="p-2 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--accent-copper)] hover:border-[var(--accent-copper)]/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-copper)]"
-              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-[#F4A261]" />
-              ) : (
-                <Moon className="w-4 h-4 text-[var(--text-secondary)]" />
-              )}
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--cobalt)] hover:text-white hover:border-[var(--cobalt)] transition-colors duration-200"
+              >
+                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
 
-            {/* Desktop Right CTA */}
-            <button
-              type="button"
-              onClick={onOpenContact}
-              className="group inline-flex items-center space-x-2 px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-copper)] hover:bg-[var(--bg-hover)] transition-all focus-visible:ring-2 focus-visible:ring-[var(--accent-copper)]"
-            >
-              <span>Let's Talk</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[var(--accent-copper)] group-hover:translate-x-1 transition-transform" />
-            </button>
+              <button
+                type="button"
+                onClick={onOpenContact}
+                className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-[4px] bg-[var(--ink)] text-[var(--paper)] hover:bg-[var(--cobalt)] hover:text-white text-sm font-medium transition-all duration-200 hover:-translate-y-0.5"
+              >
+                Let&apos;s talk
+              </button>
+            </div>
           </div>
 
-          {/* Mobile Right Controls: Theme Toggle + Hamburger */}
-          <div className="flex md:hidden items-center space-x-2">
+          {/* Mobile Controls */}
+          <div className="flex md:hidden items-center gap-2">
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--accent-copper)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-copper)]"
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)]"
             >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-[#F4A261]" />
-              ) : (
-                <Moon className="w-4 h-4 text-[var(--text-secondary)]" />
-              )}
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:text-[var(--accent-copper)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-copper)]"
-              aria-label={mobileMenuOpen ? 'Close main menu' : 'Open main menu'}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-navigation"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)]"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div
-          id="mobile-navigation"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile Navigation"
-          className="fixed inset-0 top-[61px] z-50 bg-[var(--bg-base)]/98 backdrop-blur-xl border-b border-[var(--border-subtle)] flex flex-col justify-between p-6 md:hidden animate-in fade-in duration-200"
-        >
-          <div className="flex flex-col space-y-3 pt-4">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)] px-3">
-              Navigation Menu
-            </span>
+        <div className="md:hidden border-t-[1.5px] border-[var(--ink)] bg-[var(--paper)] px-4 py-6 space-y-3">
+          <nav aria-label="Mobile" className="flex flex-col space-y-1">
             {navLinks.map((link) => {
               const sectionId = link.href.replace('#', '')
               const isActive = activeSection === sectionId
-
               return (
                 <a
                   key={link.name}
                   href={link.href}
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={(e) => {
                     e.preventDefault()
                     handleNavClick(link.href)
                   }}
-                  className={`flex items-center justify-between px-4 py-3 rounded-lg text-base font-medium transition-colors ${
+                  className={`min-h-[44px] flex items-center px-3 rounded-[4px] text-base font-medium border border-transparent ${
                     isActive
-                      ? 'bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-subtle)]'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)]'
+                      ? 'bg-[var(--cobalt)] text-white'
+                      : 'text-[var(--ink)] hover:border-[var(--line)]'
                   }`}
                 >
-                  <span className="flex items-center space-x-2.5">
-                    {isActive && (
-                      <span className="w-2 h-2 rounded-full bg-[var(--accent-copper)]" />
-                    )}
-                    <span>{link.name}</span>
-                  </span>
-                  <span className="text-xs font-mono text-[var(--text-muted)]">
-                    0{navLinks.indexOf(link) + 1}
-                  </span>
+                  {link.name}
                 </a>
               )
             })}
-          </div>
+          </nav>
 
-          <div className="pt-6 border-t border-[var(--border-subtle)] flex flex-col space-y-4">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false)
-                onOpenContact()
-              }}
-              className="w-full flex items-center justify-center space-x-2 py-3.5 px-4 rounded-lg bg-[var(--accent-copper)] hover:bg-[var(--accent-hover)] text-[#FFFFFF] font-semibold text-sm transition-colors shadow-sm"
-            >
-              <span>Let's Talk</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <p className="text-center text-xs text-[var(--text-muted)]">
-              {personalInfo.name} — Aspiring DevOps Engineer
-            </p>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false)
+              onOpenContact()
+            }}
+            className="w-full min-h-[44px] px-5 py-3 rounded-[4px] bg-[var(--ink)] text-[var(--paper)] hover:bg-[var(--cobalt)] hover:text-white text-sm font-medium transition-colors"
+          >
+            Let&apos;s talk
+          </button>
         </div>
       )}
     </header>

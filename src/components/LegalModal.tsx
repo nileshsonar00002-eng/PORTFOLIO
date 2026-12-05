@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { X, ShieldCheck } from 'lucide-react'
+import { ShieldCheck, X } from 'lucide-react'
 
 interface LegalModalProps {
   type: 'privacy' | 'terms' | null
@@ -30,42 +30,42 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="legal-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[var(--modal-overlay)] backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[var(--modal-overlay)]"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-xl bg-[var(--modal-bg)] border border-[var(--border-subtle)] rounded-xl shadow-2xl p-6 sm:p-8 text-[var(--text-primary)] transition-colors"
+        className="relative w-full max-w-xl bg-[var(--paper)] border-[1.5px] border-[var(--ink)] rounded-[6px] p-6 sm:p-8 text-[var(--ink)]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-md bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-copper)]"
+          className="absolute top-5 right-5 inline-flex items-center justify-center w-11 h-11 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--cobalt)] hover:text-white hover:border-[var(--cobalt)] transition-colors"
           aria-label="Close dialog"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <div className="flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-[var(--accent-copper)] mb-2">
-          <ShieldCheck className="w-4 h-4" />
-          <span>Information &amp; Disclosures</span>
+        <div className="flex items-center gap-2 font-mono-label text-[var(--cobalt)] mb-2">
+          <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+          <span>Information &amp; disclosures</span>
         </div>
 
-        <h2 id="legal-modal-title" className="text-2xl font-bold tracking-tight mb-4 text-[var(--text-primary)]">
+        <h2 id="legal-modal-title" className="font-display text-2xl font-bold tracking-tight mb-4 pr-12">
           {type === 'privacy' ? 'Privacy Policy' : 'Terms of Use'}
         </h2>
 
-        <div className="space-y-4 text-sm text-[var(--text-secondary)] leading-relaxed max-h-[60vh] overflow-y-auto pr-2">
+        <div className="space-y-4 text-sm text-[var(--muted)] leading-relaxed max-h-[60vh] overflow-y-auto pr-2">
           {type === 'privacy' ? (
             <>
               <p>
-                This portfolio website is a personal presentation of projects and technical competencies created by Nilesh Bagul.
+                This portfolio website is a personal presentation of projects and technical work created by Nilesh Bagul.
               </p>
               <p>
-                We do not collect personal data, track cookies across third-party networks, or sell information to external vendors. Any communication initiated via email or contact forms is used solely to respond to project inquiries.
+                We do not collect personal data, track cookies across third-party networks, or sell information to external vendors. Any communication initiated via email or WhatsApp is used solely to respond to project inquiries.
               </p>
-              <p className="text-xs text-[var(--text-muted)] font-mono">
-                Last reviewed: 2026. Standard privacy-preserving static architecture.
+              <p className="font-mono-label text-[var(--muted)]">
+                Last reviewed: 2026. Static architecture.
               </p>
             </>
           ) : (
@@ -76,18 +76,18 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
               <p>
                 Code samples, open-source repositories, and demonstrations are provided for informational and showcase purposes under relevant open-source licensing.
               </p>
-              <p className="text-xs text-[var(--text-muted)] font-mono">
+              <p className="font-mono-label text-[var(--muted)]">
                 © 2026 Nilesh Bagul. All rights reserved.
               </p>
             </>
           )}
         </div>
 
-        <div className="pt-6 mt-6 border-t border-[var(--border-subtle)] flex justify-end">
+        <div className="pt-5 mt-6 border-t border-[var(--line)] flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-md bg-[var(--bg-surface)] hover:bg-[var(--bg-hover)] text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] border border-[var(--border-subtle)] transition-colors"
+            className="min-h-[44px] px-5 py-2 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper2)] hover:bg-[var(--cobalt)] hover:text-white hover:border-[var(--cobalt)] font-mono-label text-[var(--ink)] transition-colors"
           >
             Close
           </button>

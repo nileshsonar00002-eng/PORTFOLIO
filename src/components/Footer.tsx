@@ -1,14 +1,10 @@
 import React, { useState } from 'react'
-import { personalInfo, socialLinks } from '../data/portfolioData'
-import { SocialIcon } from './SocialIcons'
-import { LegalModal } from './LegalModal'
 import { ArrowUp } from 'lucide-react'
+import { personalInfo, socialLinks } from '../data/portfolioData'
+import { LegalModal } from './LegalModal'
+import { SocialIcon } from './SocialIcons'
 
-interface FooterProps {
-  onOpenContact: () => void
-}
-
-export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
+export const Footer: React.FC = () => {
   const [legalType, setLegalType] = useState<'privacy' | 'terms' | null>(null)
 
   const scrollToTop = () => {
@@ -16,92 +12,58 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
   }
 
   return (
-    <footer className="bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] py-12 text-[var(--text-secondary)] transition-colors">
+    <footer className="bg-[var(--ink)] text-[var(--paper)] border-t border-[var(--paper)]/20 py-10 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Main Footer Row */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-[var(--border-subtle)]">
-          
-          {/* Brand & Monogram Left */}
-          <div className="flex items-center space-x-3">
-            <span className="flex items-center justify-center w-7 h-7 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs font-bold text-[var(--text-primary)] shadow-xs">
-              N<span className="text-[var(--accent-copper)]">B</span>
-            </span>
-            <span className="text-sm font-semibold tracking-wide text-[var(--text-primary)]">
-              {personalInfo.name}
-            </span>
-            <span className="text-xs text-[var(--text-muted)] font-mono hidden sm:inline">
-              — Aspiring DevOps Engineer
-            </span>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="text-sm text-[var(--paper)]/85">
+            © 2026 {personalInfo.name}. {personalInfo.location}.
           </div>
 
-          {/* Social Links */}
-          <div className="flex items-center space-x-3">
-            {socialLinks.map((social) => (
-              <a
-                key={social.name}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.ariaLabel}
-                className="p-2 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--accent-copper)] hover:border-[var(--accent-copper)]/40 hover:bg-[var(--bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent-copper)] shadow-xs"
-              >
-                <SocialIcon type={social.icon} className="w-4 h-4" />
-              </a>
-            ))}
-          </div>
+          <div className="flex flex-wrap items-center gap-5">
+            <div className="flex items-center gap-3">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.ariaLabel}
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] border border-[var(--paper)]/30 text-[var(--paper)] hover:bg-[var(--cobalt)] hover:border-[var(--cobalt)] hover:text-white transition-colors"
+                >
+                  <SocialIcon type={social.icon} className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
 
-        </div>
-
-        {/* Bottom Sub-footer */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
-          
-          {/* Copyright notice */}
-          <div>
-            © 2026 {personalInfo.name}. All rights reserved.
-          </div>
-
-          {/* Secondary Links & Disclosures */}
-          <div className="flex items-center space-x-6">
             <button
               type="button"
               onClick={() => setLegalType('privacy')}
-              className="hover:text-[var(--text-primary)] transition-colors focus-visible:ring-1 focus-visible:ring-[var(--accent-copper)] rounded"
+              className="editorial-link min-h-[44px] px-1 text-xs font-mono-label text-[var(--paper)]/75 hover:text-[var(--paper)]"
             >
               Privacy
             </button>
+
             <button
               type="button"
               onClick={() => setLegalType('terms')}
-              className="hover:text-[var(--text-primary)] transition-colors focus-visible:ring-1 focus-visible:ring-[var(--accent-copper)] rounded"
+              className="editorial-link min-h-[44px] px-1 text-xs font-mono-label text-[var(--paper)]/75 hover:text-[var(--paper)]"
             >
               Terms
             </button>
-            <button
-              type="button"
-              onClick={onOpenContact}
-              className="hover:text-[var(--text-primary)] transition-colors focus-visible:ring-1 focus-visible:ring-[var(--accent-copper)] rounded"
-            >
-              Contact
-            </button>
-            
-            {/* Back to Top */}
+
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center space-x-1 p-1 hover:text-[var(--accent-copper)] transition-colors focus-visible:ring-1 focus-visible:ring-[var(--accent-copper)] rounded ml-2"
-              aria-label="Scroll back to top of page"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-[4px] border border-[var(--paper)]/30 text-xs font-mono-label text-[var(--paper)] hover:bg-[var(--cobalt)] hover:border-[var(--cobalt)] hover:text-white transition-colors"
+              aria-label="Back to top"
             >
-              <span>Top</span>
-              <ArrowUp className="w-3.5 h-3.5" />
+              <span>Back to top</span>
+              <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
-
         </div>
-
       </div>
 
-      {/* Disclosures Modal */}
       <LegalModal type={legalType} onClose={() => setLegalType(null)} />
     </footer>
   )
