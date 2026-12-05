@@ -70,10 +70,25 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
               e.preventDefault()
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
-            className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink)] py-2"
+            className="inline-flex items-center gap-2 font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink)] py-2"
           >
-            {personalInfo.name}
-            <span className="text-[var(--cobalt)]">.</span>
+            <span>
+              {personalInfo.name}
+              <span className="text-[var(--cobalt)]">.</span>
+            </span>
+            <svg
+              viewBox="0 0 24 16"
+              width="20"
+              height="14"
+              aria-hidden="true"
+              className="rounded-[2px] border border-[var(--line)] flex-shrink-0"
+            >
+              <rect width="24" height="5.33" y="0" fill="#FF9933" />
+              <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
+              <rect width="24" height="5.33" y="10.67" fill="#138808" />
+              <circle cx="12" cy="8" r="2" fill="none" stroke="#000080" strokeWidth="0.7" />
+              <circle cx="12" cy="8" r="0.45" fill="#000080" />
+            </svg>
           </a>
 
           {/* Desktop Navigation & Actions */}

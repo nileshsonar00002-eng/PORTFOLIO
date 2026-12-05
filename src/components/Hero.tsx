@@ -19,15 +19,15 @@ const liveFocusItems = [
 
 function getIndiaTimeLabel(): string {
   try {
-    return new Intl.DateTimeFormat('en-IN', {
+    return new Intl.DateTimeFormat('en-US', {
       timeZone: 'Asia/Kolkata',
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',
-      hour12: false,
+      hour12: true,
     }).format(new Date())
   } catch {
-    return 'IST'
+    return ''
   }
 }
 
@@ -118,12 +118,8 @@ export const Hero: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-4 font-mono-label text-[var(--muted)]">
-            <span>India · {istTime} IST</span>
-            <span className="hidden sm:inline text-[var(--line)]" aria-hidden="true">
-              |
-            </span>
-            <span className="hidden sm:inline text-[var(--ink)]">04 Shipped Products</span>
+          <div className="font-mono-label text-[var(--ink)]">
+            <span>{istTime}</span>
           </div>
         </div>
 
