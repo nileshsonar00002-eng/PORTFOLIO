@@ -5,9 +5,9 @@ import { personalInfo, selectedWorkIndex } from '../data/portfolioData'
 import { ToolsMarquee } from './ToolsMarquee'
 
 const heroLines = [
-  { text: 'I build fast, reliable', accent: false },
-  { text: 'web apps and dashboards', accent: false },
-  { text: 'people actually use.', accent: true },
+  { text: 'Building Real-World', accent: false },
+  { text: 'Products with', accent: false },
+  { text: 'AI & Technology.', accent: true },
 ]
 
 export const Hero: React.FC = () => {
@@ -76,9 +76,8 @@ export const Hero: React.FC = () => {
               }}
               className="text-base sm:text-lg text-[var(--muted)] max-w-2xl leading-relaxed mb-9"
             >
-              Live-data dashboards, web apps and cloud deployments for businesses and communities.
-              Built with React, Firebase and Vercel, with AI to move faster and a human check on
-              every release.
+              I turn ideas into practical web applications, AI-powered products and reliable digital
+              experiences.
             </m.p>
 
             {/* Primary & Secondary CTAs */}
