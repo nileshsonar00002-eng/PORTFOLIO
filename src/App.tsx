@@ -27,7 +27,9 @@ export function App() {
 
         <main id="main-content" className="flex-1">
           <Hero />
-          <ToolsMarquee />
+          <div className="hidden lg:block">
+            <ToolsMarquee />
+          </div>
           <StatsSection />
           <ProjectsSection />
           <AboutSection />

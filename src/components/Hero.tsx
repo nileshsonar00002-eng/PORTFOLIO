@@ -2,6 +2,7 @@ import React from 'react'
 import { ArrowRight, MessageSquare } from 'lucide-react'
 import { m, useReducedMotion } from 'motion/react'
 import { personalInfo, selectedWorkIndex } from '../data/portfolioData'
+import { ToolsMarquee } from './ToolsMarquee'
 
 const heroLines = [
   { text: 'I build fast, reliable', accent: false },
@@ -19,7 +20,7 @@ export const Hero: React.FC = () => {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="py-16 sm:py-20 lg:py-28 bg-[var(--paper)] transition-colors duration-200"
+      className="pt-10 pb-14 sm:py-16 lg:py-28 bg-[var(--paper)] transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-12 lg:gap-16 items-start">
@@ -109,6 +110,11 @@ export const Hero: React.FC = () => {
                 <span>Chat on WhatsApp</span>
               </a>
             </m.div>
+
+            {/* Mobile Marquee directly below hero CTAs */}
+            <div className="mt-8 -mx-4 sm:-mx-6 lg:hidden">
+              <ToolsMarquee className="border-b-[1.5px]" />
+            </div>
           </div>
 
           {/* Right Column: Selected Work Typographic Index */}

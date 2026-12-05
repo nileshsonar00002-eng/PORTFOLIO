@@ -1,11 +1,15 @@
 import React from 'react'
 import { marqueeTools } from '../data/portfolioData'
 
-export const ToolsMarquee: React.FC = () => {
+interface ToolsMarqueeProps {
+  className?: string
+}
+
+export const ToolsMarquee: React.FC<ToolsMarqueeProps> = ({ className = '' }) => {
   return (
     <div
       aria-label="Core stack marquee"
-      className="marquee-wrapper overflow-hidden border-t-[1.5px] border-[var(--ink)] bg-[var(--paper)] py-4 transition-colors duration-200"
+      className={`marquee-wrapper overflow-hidden border-t-[1.5px] border-[var(--ink)] bg-[var(--paper)] py-4 transition-colors duration-200 ${className}`}
     >
       <div className="marquee-track">
         {/* Primary list */}
