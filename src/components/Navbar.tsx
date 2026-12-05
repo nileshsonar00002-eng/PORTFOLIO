@@ -60,8 +60,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-[var(--nav-bg)] backdrop-blur-sm border-b-[1.5px] border-[var(--ink)] transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 bg-[#0B1020] border-b border-[#1E2942] transition-colors duration-200">
+      {/* Subtle dotted texture + animated electric-blue radial glow */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div className="navbar-dots absolute inset-0" />
+        <div className="navbar-blue-glow absolute -top-12 right-[4%] sm:right-[10%] w-[320px] sm:w-[460px] h-[150px]" />
+        <div className="absolute bottom-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#245BFF]/45 to-transparent" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[72px]">
           {/* Wordmark */}
           <a
@@ -70,18 +77,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
               e.preventDefault()
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
-            className="inline-flex items-center gap-2 font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink)] py-2"
+            className="inline-flex items-center gap-2 font-display text-xl sm:text-2xl font-bold tracking-tight text-[#F2F0EA] py-2"
           >
             <span>
               {personalInfo.name}
-              <span className="text-[var(--cobalt)]">.</span>
+              <span className="text-[#5278FF]">.</span>
             </span>
             <svg
               viewBox="0 0 24 16"
-              width="20"
-              height="14"
+              width="28"
+              height="19"
               aria-hidden="true"
-              className="rounded-[2px] border border-[var(--line)] flex-shrink-0"
+              className="rounded-[2px] border border-white/25 flex-shrink-0"
             >
               <rect width="24" height="5.33" y="0" fill="#FF9933" />
               <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
@@ -106,8 +113,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                       e.preventDefault()
                       handleNavClick(link.href)
                     }}
-                    className={`editorial-link py-2 text-sm font-medium transition-colors ${
-                      isActive ? 'text-[var(--cobalt)]' : 'text-[var(--ink)] hover:text-[var(--cobalt)]'
+                    className={`editorial-link py-2 text-sm font-medium transition-colors duration-200 ${
+                      isActive ? 'text-[#5278FF]' : 'text-[#D1D5E1] hover:text-[#5278FF]'
                     }`}
                   >
                     {link.name}
@@ -122,7 +129,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                 onClick={toggleTheme}
                 aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
                 title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--cobalt)] hover:text-white hover:border-[var(--cobalt)] transition-colors duration-200"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] border border-[#26314D] bg-white/[0.04] text-[#D1D5E1] hover:border-[#5278FF]/70 hover:text-white hover:bg-[#245BFF]/15 transition-colors duration-200"
               >
                 {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
@@ -130,7 +137,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
               <button
                 type="button"
                 onClick={onOpenContact}
-                className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-[4px] bg-[var(--ink)] text-[var(--paper)] hover:bg-[var(--cobalt)] hover:text-white text-sm font-medium transition-all duration-200 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-[4px] bg-[#245BFF] hover:bg-[#3B6DFF] text-white border border-[#5278FF]/60 shadow-[0_0_16px_rgba(36,91,255,0.28)] hover:shadow-[0_0_20px_rgba(82,120,255,0.42)] text-sm font-medium transition-all duration-200 hover:-translate-y-0.5"
               >
                 Let&apos;s talk
               </button>
@@ -143,7 +150,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)]"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] border border-[#26314D] bg-white/[0.04] text-[#D1D5E1] hover:border-[#5278FF]/70 hover:text-white transition-colors"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -153,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-              className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)]"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] border border-[#26314D] bg-white/[0.04] text-[#D1D5E1] hover:border-[#5278FF]/70 hover:text-white transition-colors"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -163,7 +170,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t-[1.5px] border-[var(--ink)] bg-[var(--paper)] px-4 py-6 space-y-3">
+        <div className="relative z-10 md:hidden border-t border-[#1E2942] bg-[#0B1020] px-4 py-6 space-y-3">
           <nav aria-label="Mobile" className="flex flex-col space-y-1">
             {navLinks.map((link) => {
               const sectionId = link.href.replace('#', '')
@@ -177,10 +184,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                     e.preventDefault()
                     handleNavClick(link.href)
                   }}
-                  className={`min-h-[44px] flex items-center px-3 rounded-[4px] text-base font-medium border border-transparent ${
+                  className={`min-h-[44px] flex items-center px-3 rounded-[4px] text-base font-medium border border-transparent transition-colors ${
                     isActive
-                      ? 'bg-[var(--cobalt)] text-white'
-                      : 'text-[var(--ink)] hover:border-[var(--line)]'
+                      ? 'bg-[#245BFF]/20 text-[#5278FF] border-[#5278FF]/40'
+                      : 'text-[#D1D5E1] hover:text-[#5278FF] hover:bg-white/[0.04]'
                   }`}
                 >
                   {link.name}
@@ -195,7 +202,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
               setMobileMenuOpen(false)
               onOpenContact()
             }}
-            className="w-full min-h-[44px] px-5 py-3 rounded-[4px] bg-[var(--ink)] text-[var(--paper)] hover:bg-[var(--cobalt)] hover:text-white text-sm font-medium transition-colors"
+            className="w-full min-h-[44px] px-5 py-3 rounded-[4px] bg-[#245BFF] hover:bg-[#3B6DFF] text-white border border-[#5278FF]/60 shadow-[0_0_16px_rgba(36,91,255,0.28)] text-sm font-medium transition-colors"
           >
             Let&apos;s talk
           </button>

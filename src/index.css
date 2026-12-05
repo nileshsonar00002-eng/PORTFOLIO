@@ -113,6 +113,33 @@ h1, h2, h3, h4, .font-display {
   animation: availability-pulse 2.2s ease-in-out infinite;
 }
 
+/* Futuristic Navbar Texture & Slow Blue Glow */
+.navbar-dots {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@keyframes navbar-glow-drift {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-24px, 4px, 0) scale(1.06);
+  }
+}
+
+.navbar-blue-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(36, 91, 255, 0.24) 0%,
+    rgba(36, 91, 255, 0.08) 46%,
+    transparent 74%
+  );
+  animation: navbar-glow-drift 12s ease-in-out infinite;
+}
+
 /* Visible :focus-visible outlines */
 :focus-visible {
   outline: 2px solid var(--cobalt);
@@ -149,6 +176,10 @@ h1, h2, h3, h4, .font-display {
   }
 
   .availability-dot-pulse {
+    animation: none !important;
+  }
+
+  .navbar-blue-glow {
     animation: none !important;
   }
 }
