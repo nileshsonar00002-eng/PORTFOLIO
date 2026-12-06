@@ -9,8 +9,11 @@ interface ContactSectionProps {
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenContact }) => {
   const emailHref = personalInfo.email ? `mailto:${personalInfo.email}` : undefined
+  const whatsappMessage = encodeURIComponent(
+    'Hi Nilesh, I visited your portfolio and would like to discuss a project.'
+  )
   const whatsappHref = personalInfo.whatsappNumber
-    ? `https://wa.me/${personalInfo.whatsappNumber}`
+    ? `https://wa.me/${personalInfo.whatsappNumber}?text=${whatsappMessage}`
     : undefined
 
   return (

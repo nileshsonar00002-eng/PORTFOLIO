@@ -34,7 +34,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
   const hasEmail = Boolean(personalInfo.email)
   const hasWhatsapp = Boolean(personalInfo.whatsappNumber)
-  const whatsappHref = hasWhatsapp ? `https://wa.me/${personalInfo.whatsappNumber}` : undefined
+  const whatsappMessage = encodeURIComponent(
+    message.trim() || 'Hi Nilesh, I visited your portfolio and would like to discuss a project.'
+  )
+  const whatsappHref = hasWhatsapp
+    ? `https://wa.me/${personalInfo.whatsappNumber}?text=${whatsappMessage}`
+    : undefined
 
   const handleCopyEmail = async () => {
     if (!hasEmail) return

@@ -12,7 +12,8 @@ import type {
 } from '../types/portfolio'
 
 const contactEmail = (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() ?? ''
-const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined)?.replace(/\D/g, '') ?? ''
+const rawWhatsapp = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined)?.replace(/\D/g, '') ?? ''
+const whatsappNumber = rawWhatsapp.length === 10 ? `91${rawWhatsapp}` : rawWhatsapp
 
 export const personalInfo: PersonalInfo = {
   name: 'Nilesh Bagul',

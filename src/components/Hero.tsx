@@ -56,8 +56,11 @@ export const Hero: React.FC = () => {
     }
   }, [shouldReduceMotion])
 
+  const whatsappMessage = encodeURIComponent(
+    'Hi Nilesh, I visited your portfolio and would like to connect with you.'
+  )
   const whatsappHref = personalInfo.whatsappNumber
-    ? `https://wa.me/${personalInfo.whatsappNumber}`
+    ? `https://wa.me/${personalInfo.whatsappNumber}?text=${whatsappMessage}`
     : '#contact'
 
   return (
