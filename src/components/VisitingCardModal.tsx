@@ -35,7 +35,7 @@ export const VisitingCardModal: React.FC<VisitingCardModalProps> = ({ isOpen, on
 
   const handleShareOnWhatsApp = async () => {
     setSharing(true)
-    const shareText = `Check out Nilesh Bagul's visiting card & portfolio: ${SITE_URL}`
+    const shareText = `Nilesh Bagul — AI & Web Developer\nCloud · Web Products · DevOps\n\nExplore my portfolio & projects:\n${SITE_URL}`
 
     try {
       if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
@@ -48,7 +48,6 @@ export const VisitingCardModal: React.FC<VisitingCardModalProps> = ({ isOpen, on
             await navigator.share({
               title: 'Nilesh Bagul — Visiting Card',
               text: shareText,
-              url: SITE_URL,
               files: [file],
             })
             setSharing(false)
