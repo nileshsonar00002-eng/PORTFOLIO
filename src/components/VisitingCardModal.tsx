@@ -100,8 +100,8 @@ export const VisitingCardModal: React.FC<VisitingCardModalProps> = ({ isOpen, on
           <img
             src={CARD_IMAGE_PATH}
             alt="Nilesh Bagul digital visiting card with email, WhatsApp, portfolio link, and QR code"
-            width={1024}
-            height={585}
+            width={977}
+            height={540}
             className="w-full h-auto block"
           />
         </div>
