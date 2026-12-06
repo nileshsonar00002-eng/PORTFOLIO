@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Check, Copy, Mail, Send, X } from 'lucide-react'
+import { Check, Copy, Mail, MessageSquare, Send, X } from 'lucide-react'
 import { personalInfo } from '../data/portfolioData'
 
 interface ContactModalProps {
@@ -33,6 +33,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   if (!isOpen) return null
 
   const hasEmail = Boolean(personalInfo.email)
+  const hasWhatsapp = Boolean(personalInfo.whatsappNumber)
+  const whatsappHref = hasWhatsapp ? `https://wa.me/${personalInfo.whatsappNumber}` : undefined
 
   const handleCopyEmail = async () => {
     if (!hasEmail) return
@@ -83,7 +85,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
         </p>
 
         {hasEmail ? (
-          <div className="flex items-center justify-between gap-3 p-3.5 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper2)] mb-6">
+          <div className="flex items-center justify-between gap-3 p-3.5 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper2)] mb-4">
             <div className="flex items-center gap-2.5 min-w-0">
               <Mail className="w-4 h-4 text-[var(--cobalt)] flex-shrink-0" aria-hidden="true" />
               <span className="font-mono text-xs sm:text-sm truncate">{personalInfo.email}</span>
@@ -106,11 +108,22 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               )}
             </button>
           </div>
-        ) : (
+        ) : !hasWhatsapp ? (
           <div className="p-3.5 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper2)] mb-6 text-sm text-[var(--muted)]">
-            Set <code className="font-mono">VITE_CONTACT_EMAIL</code> and{' '}
-            <code className="font-mono">VITE_WHATSAPP_NUMBER</code> in your <code className="font-mono">.env</code> file to enable direct links.
+            Direct contact links are being configured. Please check back shortly or reach out via GitHub / LinkedIn.
           </div>
+        ) : null}
+
+        {whatsappHref && (
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 mb-6 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--cobalt)] hover:text-white hover:border-[var(--cobalt)] text-sm font-medium transition-colors"
+          >
+            <MessageSquare className="w-4 h-4" aria-hidden="true" />
+            <span>Chat on WhatsApp</span>
+          </a>
         )}
 
         <form onSubmit={handleSendEmail} className="space-y-4">
