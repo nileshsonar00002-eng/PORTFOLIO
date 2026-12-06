@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { Reveal } from '../components/motion/Reveal'
 import { Counter } from '../components/motion/Counter'
 import { Navbar } from '../components/Navbar'
+import { VisitingCardModal } from '../components/VisitingCardModal'
 import { ThemeProvider } from '../context/ThemeContext'
 
 function mockReducedMotion(matches: boolean) {
@@ -94,5 +95,33 @@ describe('Navbar and ThemeProvider', () => {
 
     expect(document.documentElement.classList.contains('dark')).toBe(false)
     expect(localStorage.getItem('portfolio-theme')).toBe('light')
+  })
+
+  it('opens visiting card modal when Contact link is clicked', () => {
+    const onOpenContact = vi.fn()
+    const onOpenVisitingCard = vi.fn()
+
+    render(
+      <ThemeProvider>
+        <Navbar onOpenContact={onOpenContact} onOpenVisitingCard={onOpenVisitingCard} />
+      </ThemeProvider>
+    )
+
+    fireEvent.click(screen.getByText('Contact'))
+    expect(onOpenVisitingCard).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('VisitingCardModal', () => {
+  it('renders visiting card image with Download and Share on WhatsApp options', () => {
+    render(<VisitingCardModal isOpen={true} onClose={vi.fn()} />)
+
+    const img = screen.getByRole('img', { name: /nilesh bagul digital visiting card/i })
+    expect(img).toHaveAttribute('src', '/images/visiting-card.png')
+
+    const downloadLink = screen.getByRole('link', { name: /download/i })
+    expect(downloadLink).toHaveAttribute('download', 'Nilesh-Bagul-Visiting-Card.png')
+
+    expect(screen.getByRole('button', { name: /share on whatsapp/i })).toBeInTheDocument()
   })
 })

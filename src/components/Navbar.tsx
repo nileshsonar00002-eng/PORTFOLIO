@@ -5,9 +5,10 @@ import { useTheme } from '../context/useTheme'
 
 interface NavbarProps {
   onOpenContact: () => void
+  onOpenVisitingCard?: () => void
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenVisitingCard }) => {
   const { theme, toggleTheme } = useTheme()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState<string>('work')
@@ -53,6 +54,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
 
   const handleNavClick = (href: string) => {
     setMobileMenuOpen(false)
+    if (href === '#contact' && onOpenVisitingCard) {
+      onOpenVisitingCard()
+      return
+    }
     const target = document.querySelector(href)
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' })
