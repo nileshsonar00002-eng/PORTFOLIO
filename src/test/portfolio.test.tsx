@@ -122,6 +122,7 @@ describe('VisitingCardModal', () => {
     const downloadLink = screen.getByRole('link', { name: /download/i })
     expect(downloadLink).toHaveAttribute('download', 'Nilesh-Bagul-Visiting-Card.png')
 
-    expect(screen.getByRole('button', { name: /share on whatsapp/i })).toBeInTheDocument()
+    const shareLink = screen.getByRole('link', { name: /share on whatsapp/i })
+    expect(shareLink.getAttribute('href')).toContain('https://wa.me/?text=')
   })
 })

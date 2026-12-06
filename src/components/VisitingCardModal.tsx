@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { Download, Share2, X } from 'lucide-react'
 
 interface VisitingCardModalProps {
@@ -10,9 +10,16 @@ const SITE_URL = 'https://nileshbagul.vercel.app/'
 const CARD_IMAGE_PATH = '/images/visiting-card.png'
 const CARD_DOWNLOAD_NAME = 'Nilesh-Bagul-Visiting-Card.png'
 
-export const VisitingCardModal: React.FC<VisitingCardModalProps> = ({ isOpen, onClose }) => {
-  const [sharing, setSharing] = useState(false)
+const SHARE_MESSAGE = [
+  'Nilesh Bagul — AI & Agentic AI Developer',
+  'Cloud · Web Products · DevOps',
+  '',
+  'Building practical digital products with AI, cloud and modern web technology.',
+  '',
+  `Explore my portfolio & projects: ${SITE_URL}`,
+].join('\n')
 
+export const VisitingCardModal: React.FC<VisitingCardModalProps> = ({ isOpen, onClose }) => {
   useEffect(() => {
     if (!isOpen) return
 
@@ -33,37 +40,7 @@ export const VisitingCardModal: React.FC<VisitingCardModalProps> = ({ isOpen, on
 
   if (!isOpen) return null
 
-  const handleShareOnWhatsApp = async () => {
-    setSharing(true)
-    const shareText = `Nilesh Bagul — AI & Web Developer\nCloud · Web Products · DevOps\n\nExplore my portfolio & projects:\n${SITE_URL}`
-
-    try {
-      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-        try {
-          const response = await fetch(CARD_IMAGE_PATH)
-          const blob = await response.blob()
-          const file = new File([blob], CARD_DOWNLOAD_NAME, { type: blob.type || 'image/png' })
-
-          if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
-            await navigator.share({
-              title: 'Nilesh Bagul — Visiting Card',
-              text: shareText,
-              files: [file],
-            })
-            setSharing(false)
-            return
-          }
-        } catch {
-          // Fall back to WhatsApp share URL if file sharing is unavailable or cancelled
-        }
-      }
-
-      const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`
-      window.open(whatsappShareUrl, '_blank', 'noopener,noreferrer')
-    } finally {
-      setSharing(false)
-    }
-  }
+  const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(SHARE_MESSAGE)}`
 
   return (
     <div
@@ -116,15 +93,15 @@ export const VisitingCardModal: React.FC<VisitingCardModalProps> = ({ isOpen, on
             <span>Download</span>
           </a>
 
-          <button
-            type="button"
-            onClick={handleShareOnWhatsApp}
-            disabled={sharing}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--cobalt)] hover:text-white hover:border-[var(--cobalt)] disabled:opacity-60 text-sm font-medium transition-colors"
+          <a
+            href={whatsappShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--cobalt)] hover:text-white hover:border-[var(--cobalt)] text-sm font-medium transition-colors"
           >
             <Share2 className="w-4 h-4" aria-hidden="true" />
-            <span>{sharing ? 'Sharing...' : 'Share on WhatsApp'}</span>
-          </button>
+            <span>Share on WhatsApp</span>
+          </a>
         </div>
       </div>
     </div>
